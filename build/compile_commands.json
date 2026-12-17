@@ -1,0 +1,14 @@
+[
+{
+  "directory": "/home/nightnebula/AuraTrade/build",
+  "command": "/usr/bin/g++  -I/home/nightnebula/AuraTrade/include -g -Wall -Wextra -Wpedantic -Wconversion -o CMakeFiles/parsing.dir/src/parser.cpp.o -c /home/nightnebula/AuraTrade/src/parser.cpp",
+  "file": "/home/nightnebula/AuraTrade/src/parser.cpp",
+  "output": "CMakeFiles/parsing.dir/src/parser.cpp.o"
+},
+{
+  "directory": "/home/nightnebula/AuraTrade/build",
+  "command": "/usr/bin/g++  -I/home/nightnebula/AuraTrade/include -g -Wall -Wextra -Wpedantic -Wconversion -o CMakeFiles/main.dir/src/main.cpp.o -c /home/nightnebula/AuraTrade/src/main.cpp",
+  "file": "/home/nightnebula/AuraTrade/src/main.cpp",
+  "output": "CMakeFiles/main.dir/src/main.cpp.o"
+}
+]
