@@ -1,4 +1,0 @@
-/home/nightnebula/AuraTrade/build/CMakeFiles/parsing.dir
-/home/nightnebula/AuraTrade/build/CMakeFiles/main.dir
-/home/nightnebula/AuraTrade/build/CMakeFiles/edit_cache.dir
-/home/nightnebula/AuraTrade/build/CMakeFiles/rebuild_cache.dir

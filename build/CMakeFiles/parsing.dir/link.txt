@@ -1,2 +1,0 @@
-/usr/bin/ar qc libparsing.a CMakeFiles/parsing.dir/src/parser.cpp.o
-/usr/bin/ranlib libparsing.a
