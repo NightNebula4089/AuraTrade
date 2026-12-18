@@ -13,6 +13,7 @@ void Parser::parse_file(){
     fileStream.open(file, ios::in | ios::binary);
     if(!fileStream){
         cerr << "Failed to open file " << file << "\n";
+        return;
     }
     while(!finished){
         parse_header();
@@ -26,9 +27,11 @@ void Parser::parse_header(){
             cout << "Stock Locate : " << hex << header[1] << hex << header[2] << "\n";
             cout << "Tracking number : " << hex << header[3] << header[4] << "\n";
             uint64_t timestamp = 0;
-            memcpy(&timestamp + 2,header.data() + 5,6); 
-            cout << "Timestamp : " <<  dec << timestamp;
-            switch(static_cast<char>(header[0])){
+            for (size_t index = 5; index < header.size(); ++index) {
+                timestamp = (timestamp << 8) | header[index];
+            }
+            cout << "Timestamp : " <<  dec << timestamp << '\n';
+            switch(((char)header[0])){
                 case A : parse_A(); break;
                 // case F : parse_F(); break;
                 // case E : parse_E(); break;

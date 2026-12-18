@@ -27,7 +27,7 @@ target_sources(parsing
         FILES
             include/itch/parser.hpp
 ) 
-target_compile_options(parsing PRIVATE -Wall -Wextra -Wpedantic -Wconversion)
+target_compile_options(parsing PRIVATE -Wall -Wextra -Wpedantic -Wconversion -g)
 
 ## Adding targets
 add_executable(main)
@@ -35,7 +35,7 @@ target_sources(main
     PRIVATE
         src/main.cpp
 )
-target_compile_options(main PRIVATE -Wall -Wextra -Wpedantic -Wconversion)
+target_compile_options(main PRIVATE -Wall -Wextra -Wpedantic -Wconversion -g)
 
 ## Linking library
 target_link_libraries(main PRIVATE parsing)
