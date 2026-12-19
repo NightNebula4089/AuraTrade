@@ -11,6 +11,7 @@ Parser::~Parser() {
 void Parser::parse_file(){
     // TODO
     fileStream.open(file, ios::in | ios::binary);
+
     if(!fileStream){
         cerr << "Failed to open file " << file << "\n";
         return;
@@ -26,8 +27,10 @@ void Parser::parse_header(){
     uint16_t msg_header_le;
     if(fileStream.read(reinterpret_cast<char*>(&msg_header_be),2)){
         // swapping endianess for my x64 machine since it stores bytes in little endian and the itch files store bytes in big endia order
-        msg_header_le = (msg_header_be << 8)|(msg_header_be & 0xFF);
+        msg_header_le = (msg_header_be << 8)|((msg_header_be & 0xFF00)>> 8);
         cout << "Number of bytes in the next payload : " << dec << msg_header_le << '\n';
+    } else {
+        finished = true;
     }
     vector<uint8_t> header(header_size); // headersized buffer;
     if(fileStream.read(reinterpret_cast<char*>(header.data()),header_size)){
@@ -59,6 +62,8 @@ void Parser::parse_header(){
                     break;
                 }
             }
+    } else {
+        finished = true;
     }
 }
 
