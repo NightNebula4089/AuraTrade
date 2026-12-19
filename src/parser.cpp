@@ -56,8 +56,8 @@ void Parser::parse_header(){
                 // case H : parse_H(); break;
                 default : {
                     vector<uint8_t> buffer(msg_header_le);
-                    if(fileStream.read(reinterpret_cast<char*>(buffer.data()),msg_header_le)){
-                        cout << "Non supported message type of length " << dec << msg_header_le <<" bytes \n";
+                    if(fileStream.read(reinterpret_cast<char*>(buffer.data()),msg_header_le - header_size)){
+                        cout << "Non supported message type : " << header[0] <<  " of length " << dec << msg_header_le <<" bytes \n";
                     }
                     break;
                 }
