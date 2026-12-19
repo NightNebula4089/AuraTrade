@@ -22,10 +22,12 @@ void Parser::parse_file(){
 }
 
 void Parser::parse_header(){
-    uint16_t msg_header; 
-    if(fileStream.read(reinterpret_cast<char*>(&msg_header),2)){
-        byteswap(msg_header); // swapping endianess for my x64 machine since it stores bytes in little endian and the itch files store bytes in big endia order
-        cout << "Number of bytes in the next payload : " << dec << msg_header << '\n';
+    uint16_t msg_header_be; 
+    uint16_t msg_header_le;
+    if(fileStream.read(reinterpret_cast<char*>(&msg_header_be),2)){
+        // swapping endianess for my x64 machine since it stores bytes in little endian and the itch files store bytes in big endia order
+        msg_header_le = (msg_header_be << 8)|(msg_header_be & 0xFF);
+        cout << "Number of bytes in the next payload : " << dec << msg_header_le << '\n';
     }
     vector<uint8_t> header(header_size); // headersized buffer;
     if(fileStream.read(reinterpret_cast<char*>(header.data()),header_size)){
@@ -50,9 +52,9 @@ void Parser::parse_header(){
                 // case R : parse_R(); break;
                 // case H : parse_H(); break;
                 default : {
-                    vector<uint8_t> buffer(msg_header);
-                    if(fileStream.read(reinterpret_cast<char*>(buffer.data()),msg_header)){
-                        cout << "Non supported message type of length " << dec << msg_header <<" bytes \n";
+                    vector<uint8_t> buffer(msg_header_le);
+                    if(fileStream.read(reinterpret_cast<char*>(buffer.data()),msg_header_le)){
+                        cout << "Non supported message type of length " << dec << msg_header_le <<" bytes \n";
                     }
                     break;
                 }
