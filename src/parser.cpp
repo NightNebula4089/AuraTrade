@@ -22,6 +22,11 @@ void Parser::parse_file(){
 }
 
 void Parser::parse_header(){
+    uint16_t msg_header; 
+    if(fileStream.read(reinterpret_cast<char*>(&msg_header),2)){
+        byteswap(msg_header); // swapping endianess for my x64 machine since it stores bytes in little endian and the itch files store bytes in big endia order
+        cout << "Number of bytes in the next payload : " << dec << msg_header << '\n';
+    }
     vector<uint8_t> header(header_size); // headersized buffer;
     if(fileStream.read(reinterpret_cast<char*>(header.data()),header_size)){
             cout << "Stock Locate : " << hex << header[1] << hex << header[2] << "\n";
@@ -44,7 +49,13 @@ void Parser::parse_header(){
                 // case S : parse_S(); break;
                 // case R : parse_R(); break;
                 // case H : parse_H(); break;
-                default : cerr << "Unknown message type: " << static_cast<char>(header[0]) << "\n"; break;
+                default : {
+                    vector<uint8_t> buffer(msg_header);
+                    if(fileStream.read(reinterpret_cast<char*>(buffer.data()),msg_header)){
+                        cout << "Non supported message type of length " << dec << msg_header <<" bytes \n";
+                    }
+                    break;
+                }
             }
     }
 }
