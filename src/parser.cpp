@@ -34,7 +34,9 @@ void Parser::parse_header(){
     }
     vector<uint8_t> header(header_size); // headersized buffer;
     if(fileStream.read(reinterpret_cast<char*>(header.data()),header_size)){
-            cout << "Stock Locate : " << hex << header[1] << hex << header[2] << "\n";
+            uint16_t stock_locate;
+            memcpy(&stock_locate,header.data()+1,2);
+            cout << "Stock Locate : " << dec << stock_locate << "\n";
             cout << "Tracking number : " << hex << header[3] << header[4] << "\n";
             uint64_t timestamp = 0;
             for (size_t index = 5; index < header.size(); ++index) {
@@ -42,13 +44,13 @@ void Parser::parse_header(){
             }
             cout << "Timestamp : " <<  dec << timestamp << '\n';
             switch(((char)header[0])){
-                case A : parse_A(); break;
-                // case F : parse_F(); break;
-                // case E : parse_E(); break;
-                // case C : parse_C(); break;
-                // case X : parse_X(); break;
-                // case D : parse_D(); break;
-                // case U : parse_U(); break;
+                case 'A' : parse_A(); break;
+                case 'F' : parse_F(); break;
+                case 'E' : parse_E(); break;
+                case 'C' : parse_C(); break;
+                case 'X' : parse_X(); break;
+                case 'D' : parse_D(); break;
+                case 'U' : parse_U(); break;
                 // case P : parse_P(); break;
                 // case Q : parse_Q(); break;
                 // case S : parse_S(); break;
@@ -58,6 +60,7 @@ void Parser::parse_header(){
                     vector<uint8_t> buffer(msg_header_le);
                     if(fileStream.read(reinterpret_cast<char*>(buffer.data()),msg_header_le - header_size)){
                         cout << "Non supported message type : " << header[0] <<  " of length " << dec << msg_header_le <<" bytes \n";
+                        cout << '\n';
                     }
                     break;
                 }
@@ -83,6 +86,7 @@ void Parser::parse_A(){
         float val;
         memcpy(&val,add_order.data()+22,4);
         cout << "Price : " << fixed << setprecision(4) << val << '\n';
+        cout << "\n";
     }
 }
 
@@ -104,6 +108,7 @@ void Parser::parse_F(){
         float attribution;
         memcpy(&attribution,add_order.data()+25,4); 
         cout << "Attribution :" << fixed << setprecision(4) << attribution << '\n';
+        cout << "\n";
     }
 }
 
@@ -119,6 +124,7 @@ void Parser::parse_E(){
         double matchnumber;
         memcpy(&matchnumber,modify_order.data()+13,8);
         cout << "Match number : " << fixed << setprecision(4) << matchnumber << '\n';
+        cout << "\n";
     }
 }
 
@@ -138,6 +144,7 @@ void Parser::parse_C(){
         float execution_price;
         memcpy(&execution_price,modify_order.data()+22,4);
         cout << "Execution price : " << fixed << setprecision(4) << execution_price << '\n'; 
+        cout << "\n";
     }
 }
 
@@ -151,6 +158,7 @@ void Parser::parse_X(){
         float shares;
         memcpy(&shares,modify_order.data()+9,4);
         cout << "Number of shares cancelled : " << fixed << setprecision(4) << shares << '\n';
+        cout << "\n";
     }
 }
 
@@ -159,7 +167,8 @@ void Parser::parse_D(){
     if(fileStream.read(reinterpret_cast<char*>(order_deleted.data()),19-header_size)){
         uint64_t order_ref;
         memcpy(&order_ref,order_deleted.data(),8);
-        cout << "Order reference : " << dec << order_ref << '\n';
+        cout << "Delete order reference : " << dec << order_ref << '\n';
+        cout << "\n";
     }
 }
 
@@ -177,6 +186,7 @@ void Parser::parse_U(){
         memcpy(&price,order_replaced.data()+21,4);
         cout << "Shares : " << fixed << setprecision(4) << shares << '\n';
         cout << "Price : " << fixed << setprecision(4) << price << '\n';
+        cout << "\n";
     }
 }
 
