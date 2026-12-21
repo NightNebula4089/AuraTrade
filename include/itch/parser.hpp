@@ -27,12 +27,24 @@ enum messageType{
 class Parser {
     public :
         Parser(string filename){
+
+            #if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+                little_endian = true;
+            #elif defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+                little_endian = false; 
+            #elif defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_PDP_ENDIAN__
+                little_endian = false ; // Bro what ?
+            #else
+                #error "Unknown endianness"
+            #endif
+
             file = filename;
             finished = false;
         } // constructor
         ~Parser(); // deconstructor
         void parse_file();
     private : 
+        bool little_endian;
         string file;
         ifstream fileStream;
         bool finished;
