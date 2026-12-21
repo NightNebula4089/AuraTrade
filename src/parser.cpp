@@ -80,9 +80,105 @@ void Parser::parse_A(){
         cout << "Shares : " << dec << shares << '\n';
         string_view sv(reinterpret_cast<char*>(&add_order[14]),8);
         cout << "Stock : " << sv << '\n';
-        double val;
-        memcpy(&val,add_order.data()+22,8);
+        float val;
+        memcpy(&val,add_order.data()+22,4);
         cout << "Price : " << fixed << setprecision(4) << val << '\n';
     }
 }
+
+void Parser::parse_F(){
+    vector<uint8_t> add_order(40-header_size); // TODO : define the sizes somewhere
+    if(fileStream.read(reinterpret_cast<char*>(add_order.data()),40-header_size)){
+        uint64_t order_ref; 
+        memcpy(&order_ref,add_order.data(),8);
+        cout << "Order reference number : " << dec << order_ref << "\n";
+        cout << "Order type : " << (static_cast<char>(add_order[9])) << "\n";
+        uint32_t shares;
+        memcpy(&shares,add_order.data()+10,4);
+        cout << "Shares : " << dec << shares << '\n';
+        string_view sv(reinterpret_cast<char*>(&add_order[14]),8);
+        cout << "Stock : " << sv << '\n';
+        float val;
+        memcpy(&val,add_order.data()+22,4);
+        cout << "Price : " << fixed << setprecision(4) << val << '\n';
+        float attribution;
+        memcpy(&attribution,add_order.data()+25,4); 
+        cout << "Attribution :" << fixed << setprecision(4) << attribution << '\n';
+    }
+}
+
+void Parser::parse_E(){
+    vector<uint8_t> modify_order(31-header_size); 
+    if(fileStream.read(reinterpret_cast<char*>(modify_order.data()),31-header_size)){
+        uint64_t order_ref;
+        memcpy(&order_ref,modify_order.data(),8);
+        cout << "Order reference number : " << dec << order_ref << "\n";
+        float shares;
+        memcpy(&shares,modify_order.data()+9,4);
+        cout << "Number of shares executed : " << fixed << setprecision(4) << shares << '\n';
+        double matchnumber;
+        memcpy(&matchnumber,modify_order.data()+13,8);
+        cout << "Match number : " << fixed << setprecision(4) << matchnumber << '\n';
+    }
+}
+
+void Parser::parse_C(){
+    vector<uint8_t> modify_order(36-header_size); 
+    if(fileStream.read(reinterpret_cast<char*>(modify_order.data()),36-header_size)){
+        uint64_t order_ref;
+        memcpy(&order_ref,modify_order.data(),8);
+        cout << "Order reference number : " << dec << order_ref << "\n";
+        float shares;
+        memcpy(&shares,modify_order.data()+9,4);
+        cout << "Number of shares executed : " << fixed << setprecision(4) << shares << '\n';
+        double matchnumber;
+        memcpy(&matchnumber,modify_order.data()+13,8);
+        cout << "Match number : " << fixed << setprecision(4) << matchnumber << '\n';
+        cout << "Printable : " << (static_cast<char>(modify_order[21])) << '\n';
+        float execution_price;
+        memcpy(&execution_price,modify_order.data()+22,4);
+        cout << "Execution price : " << fixed << setprecision(4) << execution_price << '\n'; 
+    }
+}
+
+
+void Parser::parse_X(){
+    vector<uint8_t> modify_order(23-header_size); 
+    if(fileStream.read(reinterpret_cast<char*>(modify_order.data()),23-header_size)){
+        uint64_t order_ref;
+        memcpy(&order_ref,modify_order.data(),8);
+        cout << "Order reference number : " << dec << order_ref << "\n";
+        float shares;
+        memcpy(&shares,modify_order.data()+9,4);
+        cout << "Number of shares cancelled : " << fixed << setprecision(4) << shares << '\n';
+    }
+}
+
+void Parser::parse_D(){
+    vector<uint8_t> order_deleted(19-header_size);
+    if(fileStream.read(reinterpret_cast<char*>(order_deleted.data()),19-header_size)){
+        uint64_t order_ref;
+        memcpy(&order_ref,order_deleted.data(),8);
+        cout << "Order reference : " << dec << order_ref << '\n';
+    }
+}
+
+void Parser::parse_U(){
+    vector<uint8_t> order_replaced(35-header_size);
+    if(fileStream.read(reinterpret_cast<char*>(order_replaced.data()),35-header_size)){
+        uint64_t order_ref;
+        uint64_t new_order_ref;
+        memcpy(&order_ref,order_replaced.data(),8);
+        memcpy(&new_order_ref,order_replaced.data()+9,8);
+        cout << "Original Order reference : " << dec << order_ref << '\n';
+        cout << "New Order reference : " << dec << new_order_ref << '\n';
+        float shares,price;
+        memcpy(&shares,order_replaced.data()+17,4);
+        memcpy(&price,order_replaced.data()+21,4);
+        cout << "Shares : " << fixed << setprecision(4) << shares << '\n';
+        cout << "Price : " << fixed << setprecision(4) << price << '\n';
+    }
+}
+
+
 
